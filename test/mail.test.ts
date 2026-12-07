@@ -36,7 +36,7 @@ test("no token: nothing is sent and the result says so", async () => {
 
 test("links are never rewritten and opens never tracked", async () => {
   const f = fakeFetch([{ status: 200, body: { MessageID: "m-1" } }]);
-  const r = await sendMail({ ...mail, fromName: "ODIN", replyTo: "in@example.org" }, { token: "t", from: "info@uplandexhibits.com", fetch: f.fn });
+  const r = await sendMail({ ...mail, fromName: "ODIN", cc: "copy@example.org", replyTo: "in@example.org" }, { token: "t", from: "info@uplandexhibits.com", fetch: f.fn });
   assert.deepEqual(r, { sent: true, id: "m-1" });
   const b = f.calls[0].body;
   assert.equal(f.calls[0].url, "https://api.postmarkapp.com/email");
@@ -46,6 +46,7 @@ test("links are never rewritten and opens never tracked", async () => {
   assert.equal(b.MessageStream, "outbound");
   assert.equal(b.From, "ODIN <info@uplandexhibits.com>");
   assert.equal(b.ReplyTo, "in@example.org");
+  assert.equal(b.Cc, "copy@example.org");
   assert.equal(b.To, "client@example.org");
   assert.equal("Attachments" in b, false);
 });

@@ -23,6 +23,7 @@ export interface MailAttachment {
 
 export interface Mail {
   to: string; // one address, or several separated by commas (one message)
+  cc?: string; // copied on the same message: one address, or several separated by commas
   subject: string;
   html: string;
   text: string;
@@ -82,6 +83,7 @@ export async function sendMail(mail: Mail, opts: MailOptions = {}): Promise<Mail
     TrackLinks: "None",
     TrackOpens: false,
   };
+  if (mail.cc) body.Cc = mail.cc;
   if (mail.replyTo) body.ReplyTo = mail.replyTo;
   if (mail.attachments?.length) body.Attachments = mail.attachments;
 
